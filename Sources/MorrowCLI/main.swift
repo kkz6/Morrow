@@ -675,10 +675,7 @@ func siteMain(_ args: [String], manager: SiteManager) throws {
         case "refresh": try manager.refreshProjects(force: true); print("Projects refreshed.")
         case "reload-watcher": try manager.updateDirectoryWatcher(cli: cli); print("Directory monitor updated. Web servers and databases stayed running.")
         default:
-            while try manager.store.load().web.enabled {
-                do { try manager.refreshProjects() } catch { FileHandle.standardError.write(Data((error.localizedDescription + "\n").utf8)) }
-                Thread.sleep(forTimeInterval: 3)
-            }
+            try manager.watchDirectories()
         }
     case "php":
         let options = try Options(remaining, allowedFlags: ["--install"])

@@ -4,6 +4,10 @@ description: Resolve port conflicts, missing binaries, and startup problems.
 group: Reference
 order: 7
 ---
+## Directory watcher memory usage
+
+If an older Morrow directory monitor grows to several gigabytes after days of uptime, install the current app and run `morrow site reload-watcher`. This restarts the directory monitor and releases its accumulated memory while the managed servers keep running. Updated builds drain temporary scan allocations on every polling cycle.
+
 ## A port is already in use
 
 Morrow validates a real loopback bind and also checks ports reserved by its configured instances. Choose another port or stop the process already using it.
