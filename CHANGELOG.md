@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed unbounded memory growth in the background project-directory watcher by releasing temporary Foundation objects after every scan.
+
 ## 0.2.6
 
 - Simplified the menu bar dropdown with plain icon actions, a subdued header, and the running count in the footer. The empty menu shows one database creation action.
